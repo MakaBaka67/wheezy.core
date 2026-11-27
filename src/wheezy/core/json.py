@@ -46,4 +46,4 @@ class JSONEncoder(SimpleJSONEncoder):
         elif isinstance(obj, Decimal):
             return str(obj)
         else:  # pragma: nocover
-            return super(JSONEncoder, self).default(obj)
+            return super().default(obj)

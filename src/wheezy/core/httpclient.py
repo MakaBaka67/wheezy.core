@@ -7,7 +7,7 @@ from wheezy.core.collections import attrdict, defaultdict
 from wheezy.core.gzip import decompress
 
 
-class HTTPClient(object):
+class HTTPClient:
     """HTTP client sends HTTP requests to server in order to accomplish
     an application specific use cases, e.g. remote web server API, etc.
     """
@@ -17,7 +17,7 @@ class HTTPClient(object):
         `url` - a base url for interaction with remote server.
         `headers` - a dictionary of headers.
         """
-        scheme, netloc, path, query, fragment = urlsplit(url)
+        scheme, netloc, path, _query, _fragment = urlsplit(url)
         http_class = scheme == "http" and HTTPConnection or HTTPSConnection
         self.connection = http_class(netloc)
         self.default_headers = {
@@ -76,7 +76,7 @@ class HTTPClient(object):
         sc = self.status_code
         assert sc in [207, 301, 302, 303, 307]
         location = self.headers["location"][0]
-        scheme, netloc, path, query, fragment = urlsplit(location)
+        _scheme, _netloc, path, _query, _fragment = urlsplit(location)
         method = sc == 307 and self.method or "GET"
         return self.go(path, method)
 
@@ -116,7 +116,7 @@ class HTTPClient(object):
         )
         if self.cookies:
             headers["Cookie"] = "; ".join(
-                "%s=%s" % cookie for cookie in self.cookies.items()
+                f"{name}={value}" for name, value in self.cookies.items()
             )
         path = urljoin(self.path, path)
         if path in self.etags:

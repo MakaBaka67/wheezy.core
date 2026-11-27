@@ -1,7 +1,7 @@
 from queue import LifoQueue, Queue
 
 
-class EagerPool(object):
+class EagerPool:
     """Eager pool implementation.
 
     Allocates all pool items during initialization.
@@ -22,7 +22,7 @@ class EagerPool(object):
         return self.__items.qsize()
 
 
-class LazyPool(object):
+class LazyPool:
     """Lazy pool implementation.
 
     Allocates pool items as necessary.
@@ -58,7 +58,7 @@ class LazyPool(object):
         return self.__items.qsize()
 
 
-class Pooled(object):
+class Pooled:
     """``Pooled`` serves context manager purpose, effectively acquiring and
     returning item to the pool.
 
@@ -68,7 +68,7 @@ class Pooled(object):
             # do something with item
     """
 
-    __slots__ = ("pool", "item")
+    __slots__ = ("item", "pool")
 
     def __init__(self, pool):
         self.pool = pool

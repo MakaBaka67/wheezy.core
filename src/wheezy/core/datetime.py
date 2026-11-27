@@ -1,8 +1,7 @@
-from datetime import datetime, timedelta, timezone, tzinfo
+from datetime import datetime, timedelta, tzinfo
 from email.utils import parsedate
 from time import localtime, mktime
 
-UTC = timezone.utc
 ZERO = timedelta(0)
 WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 MONTHS = (
@@ -59,15 +58,10 @@ def format_http_datetime(stamp):
     else:
         raise TypeError("Expecting type ``datetime.datetime``.")
 
-    year, month, day, hh, mm, ss, wd, y, z = stamp
-    return "%s, %02d %3s %4d %02d:%02d:%02d GMT" % (
-        WEEKDAYS[wd],
-        day,
-        MONTHS[month],
-        year,
-        hh,
-        mm,
-        ss,
+    year, month, day, hh, mm, ss, wd, _y, _z = stamp
+    return (
+        f"{WEEKDAYS[wd]}, {day:02d} {MONTHS[month]:>3} {year:4d} "
+        f"{hh:02d}:{mm:02d}:{ss:02d} GMT"
     )
 
 
@@ -92,9 +86,8 @@ def format_iso_datetime(stamp):
     ...     tzinfo=EET()))
     '2012-02-22T12:52:29+02:00'
     """
-    if stamp.tzinfo:
-        if stamp.utcoffset() == ZERO:
-            return datetime(*stamp.timetuple()[:6]).isoformat() + "Z"
+    if stamp.tzinfo and stamp.utcoffset() == ZERO:
+        return datetime(*stamp.timetuple()[:6]).isoformat() + "Z"
     if stamp.microsecond:
         stamp = stamp.replace(microsecond=0)
     return stamp.isoformat()
@@ -173,15 +166,13 @@ def total_seconds(delta):
     elif isinstance(delta, timedelta):
         return delta.seconds + delta.days * 86400
     else:
-        raise TypeError(
-            "Expecting type datetime.timedelta " "or int for seconds"
-        )
+        raise TypeError("Expecting type datetime.timedelta or int for seconds")
 
 
 class utc(tzinfo):  # noqa: N801
     """UTC timezone."""
 
-    __slots__ = "name"
+    __slots__ = ("name",)
 
     def __init__(self, name):
         self.name = name

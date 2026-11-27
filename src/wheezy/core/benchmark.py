@@ -2,7 +2,7 @@ from timeit import default_timer  # noqa
 from timeit import timeit
 
 
-class Benchmark(object):
+class Benchmark:
     """Measure execution time of your code."""
 
     def __init__(self, targets, number, warmup_number=None, timer=None):
@@ -40,28 +40,26 @@ class Benchmark(object):
 
     def report(self, name=None, baselines=None):
         baselines = baselines or {}
-        print(
-            "%s: %s x %s" % (name or "noname", len(self.targets), self.number)
-        )
-        print("%s %s %s %s" % ("baseline", "throughput", "change", "target"))
+        print(f"{name or 'noname'}: {len(self.targets)} x {self.number}")
+        print("baseline throughput change target")
         base = None
-        for name, result in self.run():
+        for target_name, result in self.run():
             if not result:
-                print("     - %      - rps    - % " + name)
+                print("     - %      - rps    - % " + target_name)
                 continue
             if base is None:
                 base = result
             base_relative = round(base / result, 3)
             rps = round(self.number / result, 1)
-            previous_relative = baselines.get(name, base_relative)
+            previous_relative = baselines.get(target_name, base_relative)
             delta = base_relative / previous_relative - 1.0
             print(
-                "%7.1f%% %7drps %+5.1f%% %s"
-                % (base_relative * 100, rps, delta * 100, name)
+                f"{base_relative * 100:7.1f}% {rps:7.0f}rps "
+                f"{delta * 100:+5.1f}% {target_name}"
             )
 
 
-class Timer(object):
+class Timer:
     """Intercept a call to given method in order to compute
     timing.
     """

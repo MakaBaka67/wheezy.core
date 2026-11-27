@@ -6,7 +6,7 @@ from collections import defaultdict
 null_translations = gettext.NullTranslations()
 
 
-class TranslationsManager(object):
+class TranslationsManager:
     """Manages several languages and translation domains."""
 
     def __init__(self, directories=None, default_lang="en"):

@@ -49,7 +49,7 @@ class JSONDecodeTestCase(unittest.TestCase):
 
     def test_decode_returns_unicode_strings(self):
         d = json_decode('{"d": "x"}')
-        self.assertTrue(isinstance(list(d.keys())[0], str))
+        self.assertTrue(isinstance(next(iter(d.keys())), str))
         self.assertTrue(isinstance(d["d"], str))
 
     def test_decode_date(self):

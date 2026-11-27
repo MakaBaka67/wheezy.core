@@ -27,7 +27,7 @@ try:
     # [email.utils.formatdate] TypeError: unsupported operand type(s)
     # for +: 'NoneType' and 'int'
     # https://foss.heptapod.net/pypy/pypy/-/issues/3279
-    sys.pypy_version_info
+    sys.pypy_version_info  # noqa: B018
     PYPY = True
 except AttributeError:
     PYPY = False
@@ -44,6 +44,9 @@ class MiscTestCase(unittest.TestCase):
     def setUp(self):
         self.patcher = patch("wheezy.core.mail.open", create=True)
         self.mock_open = self.patcher.start()
+        self.mock_open.return_value.__enter__.return_value = (
+            self.mock_open.return_value
+        )
 
     def tearDown(self):
         self.patcher.stop()
@@ -66,7 +69,7 @@ class MiscTestCase(unittest.TestCase):
         a = Attachment.from_file("data/welcome.txt")
         self.mock_open.assert_called_once_with("data/welcome.txt", "rb")
         self.mock_open.return_value.read.assert_called_once_with()
-        self.mock_open.return_value.close.assert_called_once_with()
+        self.mock_open.return_value.__exit__.assert_called_once()
         assert "welcome.txt" == a.name
         assert "hello" == a.content
 
@@ -84,7 +87,7 @@ class MiscTestCase(unittest.TestCase):
         r = Related.from_file("css/style.css")
         self.mock_open.assert_called_once_with("css/style.css", "rb")
         self.mock_open.return_value.read.assert_called_once_with()
-        self.mock_open.return_value.close.assert_called_once_with()
+        self.mock_open.return_value.__exit__.assert_called_once()
         assert "style.css" == r.content_id
         assert "text/css" == r.content_type
         assert "a {}" == r.content
@@ -126,9 +129,7 @@ class MailAddressTestCase(unittest.TestCase):
             b("\\u043f\\u0440\\u0438\\u0432\\u0435\\u0442").decode(
                 "unicode_escape"
             ),
-        ).replace(
-            "utf8", "utf-8"
-        )
+        ).replace("utf8", "utf-8")
         mail = b(
             "x@\\u043f\\u043e\\u0447\\u0442\\u0430.\\u0440\\u0443"
         ).decode("unicode_escape")

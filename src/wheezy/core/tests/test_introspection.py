@@ -4,7 +4,7 @@ from wheezy.core.descriptors import attribute
 from wheezy.core.introspection import looks
 
 
-class LooksLike(object):
+class LooksLike:
     def assert_warning(self, msg):
         print([str(w.message) for w in self.w])
         assert len(self.w) == 1
@@ -13,11 +13,11 @@ class LooksLike(object):
     def test_func(self):
         """Tests if there is any function missing."""
 
-        class IFoo(object):
+        class IFoo:
             def foo(self):
                 pass  # pragma: nocover
 
-        class Foo(object):
+        class Foo:
             def bar(self):
                 pass  # pragma: nocover
 
@@ -27,11 +27,11 @@ class LooksLike(object):
     def test_ignore_func(self):
         """Tests if function is ignored."""
 
-        class IFoo(object):
+        class IFoo:
             def foo(self):
                 pass  # pragma: nocover
 
-        class Foo(object):
+        class Foo:
             def bar(self):
                 pass  # pragma: nocover
 
@@ -40,11 +40,11 @@ class LooksLike(object):
     def test_redundant_ignore(self):
         """Tests function is set to be ignored but it is not found."""
 
-        class IFoo(object):
+        class IFoo:
             def bar(self):
                 pass  # pragma: nocover
 
-        class Foo(object):
+        class Foo:
             def bar(self):
                 pass  # pragma: nocover
 
@@ -54,27 +54,25 @@ class LooksLike(object):
     def test_args(self):
         """Tests if there any function args corresponds."""
 
-        class IFoo(object):
+        class IFoo:
             def foo(self, a, b=1):
                 pass  # pragma: nocover
 
-        class Foo(object):
+        class Foo:
             def foo(self, a, b):
                 pass  # pragma: nocover
 
         assert not looks(Foo).like(IFoo)
-        self.assert_warning(
-            "'foo': argument names or defaults " "have no match."
-        )
+        self.assert_warning("'foo': argument names or defaults have no match.")
 
     def test_ignore_args(self):
         """Tests if function args ignored."""
 
-        class IFoo(object):
+        class IFoo:
             def foo(self, a, b=1):
                 pass  # pragma: nocover
 
-        class Foo(object):
+        class Foo:
             def foo(self, a, b):
                 pass  # pragma: nocover
 
@@ -83,12 +81,12 @@ class LooksLike(object):
     def test_property(self):
         """Tests if there any @property corresponds."""
 
-        class IFoo(object):
+        class IFoo:
             @property
             def foo(self):
                 pass  # pragma: nocover
 
-        class Foo(object):
+        class Foo:
             def foo(self):
                 pass  # pragma: nocover
 
@@ -98,7 +96,7 @@ class LooksLike(object):
     def test_inheritance(self):
         """Test inheritance use case."""
 
-        class IFoo(object):
+        class IFoo:
             def foo(self):
                 pass  # pragma: nocover
 
@@ -119,7 +117,7 @@ class LooksLike(object):
     def test_special_method(self):
         """Test if __?__ are checked"""
 
-        class IFoo(object):
+        class IFoo:
             def __len__(self):
                 pass  # pragma: nocover
 
@@ -149,24 +147,22 @@ class LooksLike(object):
 
             return decorate
 
-        class IFoo(object):
+        class IFoo:
             def foo(self, a):
                 pass  # pragma: nocover
 
-        class Foo(object):
+        class Foo:
             @bar()
             def foo(self, a):
                 pass  # pragma: nocover
 
         assert not looks(Foo).like(IFoo)
-        self.assert_warning(
-            "'foo': argument names or defaults " "have no match."
-        )
+        self.assert_warning("'foo': argument names or defaults have no match.")
 
     def test_type(self):
         """Test if decorator types do not match."""
 
-        class IFoo(object):
+        class IFoo:
             @attribute
             def foo(self):
                 pass  # pragma: nocover
@@ -182,7 +178,7 @@ class LooksLike(object):
     def test_various(self):
         """Tests if there are no errors."""
 
-        class IFoo(object):
+        class IFoo:
             def foo(self, a, b=1):
                 pass  # pragma: nocover
 
@@ -190,7 +186,7 @@ class LooksLike(object):
             def bar(self):
                 pass  # pragma: nocover
 
-        class Foo(object):
+        class Foo:
             def foo(self, a, b=1):
                 pass  # pragma: nocover
 

@@ -1,4 +1,4 @@
-class attribute(object):  # noqa: N801
+class attribute:  # noqa: N801
     """``attribute`` decorator is intended to promote a
     function call to object attribute. This means the
     function is called once and replaced with
@@ -18,7 +18,7 @@ class attribute(object):  # noqa: N801
     1
     """
 
-    __slots__ = "f"
+    __slots__ = ("f",)
 
     def __init__(self, f):
         self.f = f

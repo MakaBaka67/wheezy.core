@@ -14,7 +14,7 @@ def import_name(fullname):
     return getattr(obj, name)
 
 
-class looks(object):  # noqa: N801
+class looks:  # noqa: N801
     """Performs duck typing checks for two classes.
 
     Typical use::
@@ -42,13 +42,13 @@ class looks(object):  # noqa: N801
         contestee = declarations(self.cls, notice=notice)
         for name in ignore_funcs:
             if name not in basis:
-                warn("'%s': redundant ignore." % name)
+                warn(f"'{name}': redundant ignore.")
                 return False
         for name, t in basis.items():
             if name in ignore_funcs:
                 continue
             if name not in contestee:
-                warn("'%s': is missing." % name)
+                warn(f"'{name}': is missing.")
                 return False
             else:
                 t2 = contestee[name]
@@ -57,12 +57,12 @@ class looks(object):  # noqa: N801
                         continue
                     if signature(t) != signature(t2):
                         warn(
-                            "'%s': argument names or defaults "
-                            "have no match." % name
+                            f"'{name}': argument names or "
+                            "defaults have no match."
                         )
                         return False
                 elif t2.__class__ is not t.__class__:
-                    warn("'%s': is not %s." % (name, t.__class__.__name__))
+                    warn(f"'{name}': is not {t.__class__.__name__}.")
                     return False
         return True
 
@@ -71,11 +71,11 @@ class looks(object):  # noqa: N801
 
 
 def declarations(cls, notice):
-    return dict(
-        (name, t)
+    return {
+        name: t
         for name, t in cls.__dict__.items()
         if name in notice or not name.startswith("_")
-    )
+    }
 
 
 def warn(message):

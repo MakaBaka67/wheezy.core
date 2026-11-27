@@ -10,14 +10,14 @@ SESSION_STATUS_ENTERED = 1
 SESSION_STATUS_ACTIVE = 2
 
 
-class Session(object):
+class Session:
     """Session works with a pool of database connections.
     Database connection must be implemented per Database API
     Specification v2.0
     (see `PEP0249 <http://www.python.org/dev/peps/pep-0249/>`_).
     """
 
-    __slots__ = ("pool", "status", "__connection")
+    __slots__ = ("__connection", "pool", "status")
 
     def __init__(self, pool):
         """Initialize a new instance of database session.
@@ -78,7 +78,7 @@ class Session(object):
                 self.pool.get_back(connection)
 
 
-class TPCSession(object):
+class TPCSession:
     """Two-Phase Commit protocol session that works with a pool of
     database connections.
     Database connection must be implemented per Database API
@@ -87,10 +87,10 @@ class TPCSession(object):
     """
 
     __slots__ = (
-        "format_id",
-        "global_transaction_id",
         "branch_qualifier",
         "enlised_sessions",
+        "format_id",
+        "global_transaction_id",
         "status",
     )
 
@@ -153,7 +153,7 @@ class TPCSession(object):
             if s.status == SESSION_STATUS_ACTIVE:
                 try:
                     s.connection.tpc_rollback()
-                except Exception:
+                except Exception:  # noqa: BLE001
                     warnings.warn(
                         "An error occured while rolling back "
                         "two phase transaction.",
@@ -162,7 +162,7 @@ class TPCSession(object):
             s.__exit__(exc_type, exc_value, traceback)
 
 
-class NullSession(object):
+class NullSession:
     """Null session is supposed to be used in mock scenarios."""
 
     def __init__(self):
@@ -176,7 +176,7 @@ class NullSession(object):
     @property
     def connection(self):
         raise AssertionError(
-            "Not intended to be used directly. " "Use cursor() method instead."
+            "Not intended to be used directly. Use cursor() method instead."
         )
 
     def cursor(self, *args, **kwargs):
@@ -193,7 +193,7 @@ class NullSession(object):
         self.status = SESSION_STATUS_IDLE
 
 
-class NullTPCSession(object):
+class NullTPCSession:
     """Null TPC session is supposed to be used in mock scenarios."""
 
     def __init__(self):

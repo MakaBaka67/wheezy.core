@@ -1,7 +1,7 @@
 DEBUG = False
 
 
-class Config(object):
+class Config:
     """Promotes ``options`` dict to attributes. If an option
     can not be found in ``options`` tries to get it from
     ``master``. ``master`` must have a requested option

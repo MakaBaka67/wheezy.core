@@ -12,12 +12,10 @@ try:
 except ImportError:  # pragma: nocover, python2.4
     from email.Charset import CHARSETS  # noqa
     from email.Charset import QP, SHORTEST
-    from email.Encoders import encode_base64  # noqa
-    from email.Header import Header  # noqa
-    from email.Message import Message  # noqa
-    from email.Utils import formataddr  # noqa
-    from email.Utils import formatdate  # noqa
-    from email.Utils import make_msgid  # noqa
+    from email.Encoders import encode_base64
+    from email.Header import Header
+    from email.Message import Message
+    from email.Utils import formataddr, formatdate, make_msgid
 
 
 # Do not apply Base64 encoding to utf-8 messages, use quoted-printable
@@ -37,7 +35,7 @@ def mail_address(addr, name=None, charset="utf8"):
     return name and formataddr((mime_header(name, charset), addr)) or addr
 
 
-class MailMessage(object):
+class MailMessage:
     """Mail message."""
 
     def __init__(
@@ -69,7 +67,7 @@ class MailMessage(object):
         return set(self.to_addrs + self.cc_addrs + self.bcc_addrs)
 
 
-class Attachment(object):
+class Attachment:
     """An attachment to mail message."""
 
     def __init__(
@@ -91,15 +89,12 @@ class Attachment(object):
     @classmethod
     def from_file(cls, path):
         """Creates an attachment from file."""
-        ignore, name = path_split(path)
-        f = open(path, "rb")
-        try:
+        _ignore, name = path_split(path)
+        with open(path, "rb") as f:
             return cls(name, f.read())
-        finally:
-            f.close()
 
 
-class Alternative(object):
+class Alternative:
     """Represents alternative mail message."""
 
     def __init__(self, content, content_type="text/html", charset=None):
@@ -109,7 +104,7 @@ class Alternative(object):
         self.related = []
 
 
-class Related(object):
+class Related:
     """A resource related to alternative mail message."""
 
     def __init__(self, content_id, content, content_type):
@@ -120,18 +115,15 @@ class Related(object):
     @classmethod
     def from_file(cls, path):
         """Creates a related mail resource from file."""
-        ignore, name = path_split(path)
-        content_type, ignore = guess_type(name)
+        _ignore, name = path_split(path)
+        content_type, _ignore = guess_type(name)
         if content_type is None:
             content_type = "application/octet-stream"
-        f = open(path, "rb")
-        try:
+        with open(path, "rb") as f:
             return cls(name, f.read(), content_type)
-        finally:
-            f.close()
 
 
-class SMTPClient(object):
+class SMTPClient:
     """SMTP client that can be used to send mail."""
 
     def __init__(
@@ -259,7 +251,7 @@ def mime_alternative(a):
 def mime_attachment(attachment):
     content_type = attachment.content_type
     if not content_type:
-        content_type, ignore = guess_type(attachment.name)
+        content_type, _ignore = guess_type(attachment.name)
         if content_type is None:
             content_type = "application/octet-stream"
     m = mime_part(attachment.content, content_type, attachment.content_charset)

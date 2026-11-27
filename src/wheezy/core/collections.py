@@ -39,7 +39,7 @@ def last_item_adapter(adaptee):
     return ItemAdapter(adaptee, -1)
 
 
-class ItemAdapter(object):
+class ItemAdapter:
     """Adapts ``defaultdict(list)``.__getitem__ accessor to
     return item at ``index`` from the list. If ``key`` is not
     found return None.
@@ -134,13 +134,13 @@ class attrdict(dict):  # noqa: N801
     __slots__ = ()
 
     def __setattr__(self, key, value):
-        return super(attrdict, self).__setitem__(key, value)
+        return super().__setitem__(key, value)
 
     def __getattr__(self, name):
         try:
-            return super(attrdict, self).__getitem__(name)
+            return super().__getitem__(name)
         except KeyError:
-            raise AttributeError(name)
+            raise AttributeError(name) from None
 
 
 class defaultattrdict(defaultdict):  # noqa: N801
@@ -161,10 +161,10 @@ class defaultattrdict(defaultdict):  # noqa: N801
     __slots__ = ()
 
     def __setattr__(self, key, value):
-        return super(defaultattrdict, self).__setitem__(key, value)
+        return super().__setitem__(key, value)
 
     def __getattr__(self, name):
-        return super(defaultattrdict, self).__getitem__(name)
+        return super().__getitem__(name)
 
 
 def distinct(seq):
@@ -221,7 +221,7 @@ def map_keys(function, dictionary):
     >>> sorted_items(map_keys(lambda key: 'k' + key, d))
     [('k1', 1), ('k2', 2)]
     """
-    return dict([(function(key), value) for key, value in dictionary.items()])
+    return {function(key): value for key, value in dictionary.items()}
 
 
 def map_values(function, dictionary):
@@ -232,7 +232,7 @@ def map_values(function, dictionary):
     >>> sorted_items(map_values(lambda value: 2 * value, d))
     [('1', 2), ('2', 4)]
     """
-    return dict([(key, function(value)) for key, value in dictionary.items()])
+    return {key: function(value) for key, value in dictionary.items()}
 
 
 def list_values(keys, dictionary):

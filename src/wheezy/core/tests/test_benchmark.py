@@ -31,7 +31,7 @@ class BenchmarkTestCase(unittest.TestCase):
         mock_timing = PropertyMock(return_value=5)
         type(mock_timer).timing = mock_timing
         b = Benchmark((t1,), 20, timer=mock_timer)
-        name, timing = list(b.run())[0]
+        name, timing = next(iter(b.run()))
         assert "t1" == name
         assert 5 == timing
         mock_timer.start.assert_called_with()

@@ -71,3 +71,15 @@ version = { attr = "wheezy.core.__version__" }
 [tool.coverage.run]
 source = ["src/wheezy/core"]
 omit = ["*/test_*.py", "*/tests/*"]
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "N", "C90", "UP"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.isort]
+combine-as-imports = true

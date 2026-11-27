@@ -65,8 +65,7 @@ def make_retry(timeout, start, end=None, slope=1.0, step=0.0):
                 break
             if delay < end:
                 delay = delay * slope + step
-                if delay > end:
-                    delay = end
+                delay = min(delay, end)
             sleep(delay)
         if remains <= 0.0:
             return False

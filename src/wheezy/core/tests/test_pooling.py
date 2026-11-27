@@ -71,7 +71,7 @@ class LazyPoolTestCase(unittest.TestCase):
         mock_create_factory = Mock(side_effect=Exception())
         pool = LazyPool(mock_create_factory, 2)
 
-        self.assertRaises(Exception, pool.acquire)
+        self.assertRaises(Exception, pool.acquire)  # noqa: B017
         assert pool.size == 2
         assert pool.count == 2
 

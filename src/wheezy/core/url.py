@@ -35,10 +35,10 @@ class UrlParts(tuple):
 
     def __init__(self, parts):
         assert len(parts) == 5, "`parts` must be a tupple of length 6"
-        super(UrlParts, self).__init__()
+        super().__init__()
 
     def __repr__(self):
-        return "urlparts" + super(UrlParts, self).__repr__()
+        return "urlparts" + super().__repr__()
 
     def geturl(self):
         """Return the re-combined version of the original URL as a string.
